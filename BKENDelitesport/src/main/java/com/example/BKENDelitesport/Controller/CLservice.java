@@ -2,7 +2,6 @@ package com.example.BKENDelitesport.Controller;
 
 import com.example.BKENDelitesport.Service.SVproduct;
 import com.example.BKENDelitesport.dto.ReqProduct;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;

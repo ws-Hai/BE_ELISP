@@ -38,17 +38,14 @@ public Product updateProduct(
     Product product = productRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Product not found"));
 
-    // BASIC FIELDS
     product.setName(req.getName());
     product.setDescription(req.getDescription());
     product.setStatus(req.getStatus());
 
-    // BRAND (REQUIRED)
     Brand brand = brandRepository.findById(req.getBrandId())
             .orElseThrow(() -> new RuntimeException("Brand not found"));
     product.setBrand(brand);
 
-    // CATEGORY (REQUIRED)
     Category category = categoryRepository.findById(req.getCategoryId())
             .orElseThrow(() -> new RuntimeException("Category not found"));
     product.setCategory(category);

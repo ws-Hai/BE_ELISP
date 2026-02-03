@@ -9,7 +9,6 @@ import com.example.BKENDelitesport.Repo.RPbrand;
 import com.example.BKENDelitesport.Repo.RPcategory;
 import com.example.BKENDelitesport.Repo.RPdiscount;
 import com.example.BKENDelitesport.Repo.RPproduct;
-import com.example.BKENDelitesport.dto.ReqMNGproduct;
 import com.example.BKENDelitesport.dto.ReqProduct;
 import com.example.BKENDelitesport.dto.ReqProductEdit;
 import jakarta.transaction.Transactional;
@@ -25,8 +24,6 @@ public class SVproduct {
     private final RPproduct productRepository;
     private final RPcategory categoryRepository;
     private final RPbrand brandRepository;
-    private final PCgenerator codeGenerator;
-
 
     public List<ReqProduct> getProduct(){
         return productRepository.findHomepageProducts();
@@ -40,14 +37,14 @@ public class SVproduct {
         product.setDescription(req.getDescription());
         product.setStatus(req.getStatus());
         product.setReleaseDate(req.getReleaseDate());
-        product.setProductCode(pcGenerator.generate()); // ✅ GENERATED HERE
+        product.setProductCode(pcGenerator.generate());
 
         Brand brand = brandRepository.findById(req.getBrandId())
-                .orElseThrow(() -> new RuntimeException("Brand not found"));
+                .orElseThrow(() -> new RuntimeException("Brand not found !!! XD"));
         product.setBrand(brand);
 
         Category category = categoryRepository.findById(req.getCategoryId())
-                .orElseThrow(() -> new RuntimeException("Category not found"));
+                .orElseThrow(() -> new RuntimeException("Category not found !!! XD"));
         product.setCategory(category);
 
         return productRepository.save(product);
@@ -59,16 +56,15 @@ public class SVproduct {
     public void attachDiscount(Long productId, Long discountId) {
 
         Product product = productRepository.findById(productId)
-                .orElseThrow(() -> new RuntimeException("Product not found"));
+                .orElseThrow(() -> new RuntimeException("Product not found !!! XD"));
 
         Discount discount = discountRepository.findById(discountId)
-                .orElseThrow(() -> new RuntimeException("Discount not found"));
+                .orElseThrow(() -> new RuntimeException("Discount not found !!! XD"));
 
         if (!discount.isActive()) {
-            throw new RuntimeException("Discount is not active");
+            throw new RuntimeException("Discount is not active !!! XD");
         }
 
-        // business rule: only ONE discount per product
         product.getDiscounts().clear();
 
         product.getDiscounts().add(discount);
@@ -80,7 +76,7 @@ public class SVproduct {
     @Transactional
     public void removeDiscount(Long productId) {
         Product product = productRepository.findById(productId)
-                .orElseThrow(() -> new RuntimeException("Product not found"));
+                .orElseThrow(() -> new RuntimeException("Product not found !!! XD"));
 
         product.getDiscounts().clear();
 
@@ -115,7 +111,7 @@ public class SVproduct {
 
     public void delete(Long id) {
         Product p = productRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Product not found"));
+                .orElseThrow(() -> new RuntimeException("Product not found !!! XD"));
         productRepository.delete(p);
     }
 }

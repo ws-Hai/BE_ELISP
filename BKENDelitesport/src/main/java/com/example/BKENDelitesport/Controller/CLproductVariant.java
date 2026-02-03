@@ -13,14 +13,11 @@ import org.springframework.web.bind.annotation.*;
 public class CLproductVariant {
 
     private final SVProductVariant variantService;
-
-    // GET variants by product
     @GetMapping("/{productId}/variants")
     public ResponseEntity<?> getVariants(@PathVariable Long productId) {
         return ResponseEntity.ok(variantService.getByProductId(productId));
     }
 
-    // CREATE variant
     @PostMapping("/{productId}/variants")
     public ResponseEntity<?> createVariant(
             @PathVariable Long productId,
@@ -30,7 +27,6 @@ public class CLproductVariant {
         return ResponseEntity.ok().build();
     }
 
-    // UPDATE variant  ✅ THIS WAS MISSING
     @PutMapping("/variants/{variantId}")
     public ResponseEntity<?> updateVariant(
             @PathVariable Long variantId,
@@ -40,7 +36,6 @@ public class CLproductVariant {
         return ResponseEntity.ok().build();
     }
 
-    // DELETE variant ✅ THIS WAS MISSING
     @DeleteMapping("/variants/{variantId}")
     public ResponseEntity<?> deleteVariant(@PathVariable Long variantId) {
         variantService.delete(variantId);

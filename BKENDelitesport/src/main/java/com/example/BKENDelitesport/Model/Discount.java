@@ -1,6 +1,7 @@
 package com.example.BKENDelitesport.Model;
 
 import com.example.BKENDelitesport.Enums.ENdiscount;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
@@ -35,8 +36,12 @@ public class Discount {
     @Column(name = "discount_value")
     private Double discountValue;
 
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm")
+    @Column(name = "start_date")
     private LocalDateTime startDate;
 
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm")
+    @Column(name = "end_date")
     private LocalDateTime endDate;
 @Column(name = "is_active")
     private boolean isActive;

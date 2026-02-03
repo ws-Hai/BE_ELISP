@@ -16,7 +16,6 @@ public class SVproductDiscount {
     private final RPproduct productRepo;
     private final RPdiscount discountRepo;
 
-    // ATTACH
     public void attachDiscount(Reqdiscount req) {
 
         Product product = productRepo.findByProductCode(req.getProductCode())
